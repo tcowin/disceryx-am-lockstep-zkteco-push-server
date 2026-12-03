@@ -1,3 +1,29 @@
+# Changelog
+
+## Releases
+
+Each production deploy is a release with a semantic version and a date, kept together in one string in `VERSION`:
+`2.0.0+2026-12-10`. `2.0.0-dev` means not released yet. Lockstep's push server (beta.terminals) numbers its releases separately from the apps;
+like them it starts at 2.0.0.
+
+- **Major:** something you'd announce as a new generation. **Minor:** new features. **Patch:** fixes only.
+- Every production deploy gets a new number, hotfixes included, so each number has one date.
+
+To release:
+
+1. Set `VERSION` to the number and the day it goes live: `2.0.0+2026-12-10`.
+2. In this file, rename `[Unreleased]` to `## 2.0.0 (2026-12-10)` and start a new `## [Unreleased]` above it.
+3. Commit, and deploy that commit with `scripts/deploy.sh` (it copies `VERSION` with the code). If the day slips,
+   correct both dates first.
+4. Once it's live, tag that commit: `git tag -a v2.0.0 -m "2.0.0 (2026-12-10)"`, then `git push origin v2.0.0`. The
+   tag's date is when it was tagged; its message holds the release date.
+
+---
+
+## [Unreleased]
+
+Everything below was written before release numbers; the first numbered release (2.0.0) includes it.
+
 #### 2026-11-22: a deploy script
 `scripts/deploy.sh <prod-host> <prod-path>` deploys this checkout (`--dry-run` first; `--help`). It copies to a
 staging folder next to production's folder and checks every file's syntax with production's PHP (7.4 or later).
