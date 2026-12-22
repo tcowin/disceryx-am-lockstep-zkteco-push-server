@@ -22,6 +22,12 @@ To release:
 
 ## [Unreleased]
 
+#### 2026-12-22: the devicecmd testing shortcut is off
+A GET to `/iclock/devicecmd` with `test=1` (and `SN`, `ID`, `Return`, `CMD`) recorded any queued command as finished,
+as if a clock had run it, with no authentication; command ids are sequential, so anyone could stop deletes and
+updates reaching the clocks. The code is commented out (Standard's server did the same on 2026-10-31). Such a GET
+now gets the plain `OK` and changes nothing. Deploy as usual (`scripts/deploy.sh`).
+
 Everything below was written before release numbers; the first numbered release (2.0.0) includes it.
 
 #### 2026-11-22: a deploy script
